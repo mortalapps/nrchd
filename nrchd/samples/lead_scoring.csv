@@ -1,0 +1,9 @@
+lead_id,company,job_title,company_size,message
+L001,Acme Corp,Chief Technology Officer,500-1000,"We're evaluating data enrichment solutions for our customer analytics team. We process about 2 million records monthly and need something scalable. Can we schedule a demo this week?"
+L002,Freelance,Blogger,1,"Hey just wanted to know if you have a free plan? I have a small newsletter with 200 subscribers."
+L003,TechStart Inc,Head of Data,50-200,"Currently using a competitor but their pricing just doubled. We need to migrate 50 datasets by end of quarter. What's your enterprise pricing?"
+L004,Global Bank,VP of Operations,10000+,"Our compliance team has approved AI tooling. We're ready to pilot with 3 departments. Budget approved for Q1. Please send enterprise contract details."
+L005,Design Studio,Graphic Designer,10-50,"I was browsing your site and thought it looked cool. Not sure if it's relevant to what I do though."
+L006,RetailCo,Director of Marketing,1000-5000,"We ran a manual enrichment process last quarter that cost us $80k. Looking for automation. Can your tool handle product review analysis?"
+L007,Unknown,Unknown,1,"asdfgh test test 123 test"
+L008,MedTech Solutions,Data Scientist,200-500,"Building an internal tool for clinical trial data annotation. Need HIPAA compliance confirmation and API access."

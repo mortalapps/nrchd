@@ -1,0 +1,9 @@
+ticket_id,subject,body,customer_tier
+T001,Cannot login to my account,"I've been trying to log in for 2 hours. I have an important presentation tomorrow and all my files are in the cloud storage. Password reset emails are not arriving. This is urgent!!!",Enterprise
+T002,Question about invoice #4521,"Hi, I received my invoice but the amount seems higher than what I was quoted. Can someone explain the additional charges?",Standard
+T003,Feature request: dark mode,"Would love to see a dark mode option in the mobile app. My eyes get tired using the app at night. Many users in the community forums are asking for this too.",Free
+T004,App crashing on iPhone 15,"The app crashes every time I try to upload a file larger than 50MB. Running iOS 17.2. This is happening consistently.",Pro
+T005,Refund request for duplicate charge,"I was charged twice for my subscription this month. Please refund one charge immediately. Transaction IDs: TXN8821 and TXN8822.",Standard
+T006,How to export data to Excel?,"I'm trying to export my project data to Excel but can't find the option. Is this feature available in my plan?",Free
+T007,Data breach concern,"I received an email from what looks like your domain asking for my password. I did not click anything but I'm worried. Please advise.",Enterprise
+T008,Slow performance on large datasets,"When I load datasets with more than 10,000 rows the application becomes extremely slow. This is affecting our team's productivity significantly.",Pro

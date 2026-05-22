@@ -1,0 +1,21 @@
+{
+  "name": "Support Ticket Triage",
+  "description": "Categorise, prioritise, and draft first responses for customer support tickets.",
+  "system": "You are a precise data enrichment assistant. For each row in the input JSON array, return a JSON array of objects with the exact fields specified. Return only valid JSON — no markdown, no explanation.",
+  "prompt": "Triage each customer support ticket and return a JSON array with one object per row.\n\nUse the context below (if provided) to inform priority decisions and draft accurate replies.\n\nContext:\n{context}\n\nRequired fields per object:\n- \"category\" (string): ticket category — must be one of: \"billing\", \"technical\", \"account\", \"feature_request\", \"general\"\n- \"priority\" (string): urgency level — must be one of: \"critical\", \"high\", \"medium\", \"low\"\n- \"product_area\" (string): the specific product feature or area affected (e.g. \"login\", \"payments\", \"mobile app\")\n- \"sentiment\" (string): customer tone — must be one of: \"frustrated\", \"neutral\", \"positive\"\n- \"draft_reply\" (string): a professional, empathetic first response to send to the customer (3-5 sentences)\n- \"needs_escalation\" (bool): true if the ticket requires specialist intervention, legal review, or executive attention\n- \"estimated_resolution_time\" (string): estimated time to resolve (e.g. \"2 hours\", \"1 business day\", \"3-5 business days\")\n\nInput rows:\n{rows}",
+  "schema": {
+    "category":                  { "type": "string", "description": "billing, technical, account, feature_request, or general" },
+    "priority":                  { "type": "string", "description": "critical, high, medium, or low" },
+    "product_area":              { "type": "string", "description": "specific product feature or area affected" },
+    "sentiment":                 { "type": "string", "description": "frustrated, neutral, or positive" },
+    "draft_reply":               { "type": "string", "description": "professional empathetic first response to the customer" },
+    "needs_escalation":          { "type": "bool",   "description": "true if specialist, legal, or executive attention needed" },
+    "estimated_resolution_time": { "type": "string", "description": "estimated time to resolve e.g. '2 hours' or '1 business day'" }
+  },
+  "settings": {
+    "batch_size": 100,
+    "max_concurrent": 10,
+    "max_per_minute": 10,
+    "recommended_model": "Claude (Haiku)"
+  }
+}

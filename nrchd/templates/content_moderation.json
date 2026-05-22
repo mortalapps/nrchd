@@ -1,0 +1,20 @@
+{
+  "name": "Content Moderation",
+  "description": "Flag user-generated content for toxicity, spam, hate speech, or policy violations.",
+  "system": "You are a precise data enrichment assistant. For each row in the input JSON array, return a JSON array of objects with the exact fields specified. Return only valid JSON — no markdown, no explanation.",
+  "prompt": "Review each piece of user-generated content for policy violations, toxicity, and safety concerns. Return a JSON array with one object per row.\n\nRequired fields per object:\n- \"is_safe\" (bool): true if the content is safe and does not violate any policies\n- \"toxicity_level\" (string): level of harmful or offensive content — must be one of: \"none\", \"low\", \"medium\", \"high\"\n- \"violation_type\" (string): type of violation detected — must be one of: \"none\", \"spam\", \"hate_speech\", \"harassment\", \"misinformation\", \"explicit\", \"other\"\n- \"confidence\" (float): confidence in the assessment from 0.0 (uncertain) to 1.0 (certain)\n- \"action_recommended\" (string): recommended moderation action — must be one of: \"approve\", \"review\", \"remove\"\n- \"reason\" (string): brief explanation of the assessment (1-2 sentences), or empty string if content is safe\n\nInput rows:\n{rows}",
+  "schema": {
+    "is_safe":             { "type": "bool",   "description": "true if content is safe and does not violate policies" },
+    "toxicity_level":      { "type": "string", "description": "none, low, medium, or high" },
+    "violation_type":      { "type": "string", "description": "none, spam, hate_speech, harassment, misinformation, explicit, or other" },
+    "confidence":          { "type": "float",  "description": "confidence in assessment from 0.0 (uncertain) to 1.0 (certain)" },
+    "action_recommended":  { "type": "string", "description": "approve, review, or remove" },
+    "reason":              { "type": "string", "description": "brief explanation of assessment, or empty string if safe" }
+  },
+  "settings": {
+    "batch_size": 100,
+    "max_concurrent": 10,
+    "max_per_minute": 10,
+    "recommended_model": "Claude (Haiku)"
+  }
+}

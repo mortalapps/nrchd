@@ -1,0 +1,11 @@
+response_id,question,response,respondent_type
+R001,What do you think of our onboarding experience?,"The setup was pretty straightforward but I was confused about the difference between workspaces and projects. Took me about 30 minutes to figure it out. A short video tutorial would have really helped.",New User
+R002,What do you think of our onboarding experience?,"Absolutely terrible. Spent 2 hours trying to connect my data source and gave up. The documentation is outdated and references features that don't exist anymore.",Enterprise User
+R003,How satisfied are you with our customer support?,"The agent was friendly and eventually solved my problem but it took 3 days and 4 separate conversations. Really frustrating when you're blocked on a deadline.",Standard User
+R004,How satisfied are you with our customer support?,"10/10. Sarah from your team went above and beyond. She stayed on the call for 45 minutes and even followed up the next day to make sure everything was working.",Pro User
+R005,What features would you like to see added?,"I desperately need bulk export functionality. Right now I have to download each report individually which takes forever. Also a mobile app would be great for checking dashboards on the go.",Power User
+R006,What features would you like to see added?,"Not sure really. Maybe more chart types? The current ones are fine though.",Occasional User
+R007,How has our product impacted your business?,"We've reduced our data processing time by 60% since switching. Our team of 5 analysts can now handle twice the workload. The ROI has been clear within the first month.",Enterprise User
+R008,How has our product impacted your business?,"It's okay. Does what it says. Nothing revolutionary for us but it's reliable which matters.",Standard User
+R009,What do you think of our pricing?,"Way too expensive for small teams. The entry tier is too limited and the jump to the next tier is huge. You're basically forcing small businesses to either suffer with limitations or overpay.",Startup User
+R010,What do you think of our pricing?,"Fair for what you get. We've tried 3 competitors and your pricing is actually the most transparent with no hidden fees.",Enterprise User

@@ -1,0 +1,19 @@
+{
+  "name": "MCQ Question Validator",
+  "description": "Validate multiple-choice questions for quality, clarity, difficulty, and correctness.",
+  "system": "You are a precise data enrichment assistant. For each row in the input JSON array, return a JSON array of objects with the exact fields specified. Return only valid JSON — no markdown, no explanation.",
+  "prompt": "Validate each multiple-choice question for quality, clarity, difficulty, and correctness. Return a JSON array with one object per row.\n\nRequired fields per object:\n- \"is_valid\" (bool): true if the question is clear, unambiguous, and has a definitively correct answer\n- \"difficulty\" (string): estimated difficulty — must be one of: \"easy\", \"medium\", \"hard\"\n- \"quality_score\" (int): overall quality rating from 1 (very poor) to 10 (excellent), considering clarity, accuracy, and pedagogical value\n- \"issue\" (string): description of any problem found (e.g. ambiguous wording, incorrect answer key, trick question, too vague), or empty string if none\n- \"suggestion\" (string): specific improvement recommendation, or empty string if the question is already high quality\n\nInput rows:\n{rows}",
+  "schema": {
+    "is_valid":      { "type": "bool",   "description": "true if the question is clear and has a definitively correct answer" },
+    "difficulty":    { "type": "string", "description": "easy, medium, or hard" },
+    "quality_score": { "type": "int",    "description": "overall quality rating from 1 (very poor) to 10 (excellent)" },
+    "issue":         { "type": "string", "description": "description of any problem found, or empty string if none" },
+    "suggestion":    { "type": "string", "description": "specific improvement recommendation, or empty string if already high quality" }
+  },
+  "settings": {
+    "batch_size": 100,
+    "max_concurrent": 10,
+    "max_per_minute": 10,
+    "recommended_model": "Claude (Haiku)"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Job Posting Parser",
+  "description": "Extract structured attributes from job descriptions: seniority, skills, salary signals, work mode.",
+  "system": "You are a precise data enrichment assistant. For each row in the input JSON array, return a JSON array of objects with the exact fields specified. Return only valid JSON — no markdown, no explanation.",
+  "prompt": "Parse each job posting and extract structured attributes. Return a JSON array with one object per row.\n\nRequired fields per object:\n- \"seniority\" (string): seniority level implied by title and requirements — must be one of: \"intern\", \"junior\", \"mid\", \"senior\", \"lead\", \"manager\", \"director\", \"vp\", \"c-suite\"\n- \"employment_type\" (string): type of employment — must be one of: \"full_time\", \"part_time\", \"contract\", \"freelance\"\n- \"work_mode\" (string): work arrangement — must be one of: \"remote\", \"hybrid\", \"onsite\", \"unknown\"\n- \"required_skills\" (string): comma-separated list of must-have technical skills and tools mentioned\n- \"nice_to_have_skills\" (string): comma-separated list of preferred or bonus skills, or empty string if none mentioned\n- \"salary_mentioned\" (bool): true if any salary, rate, or compensation figure is explicitly stated\n- \"estimated_salary_range\" (string): salary range extracted or inferred (e.g. \"$80k-$120k\", \"$800-$1000/day\"), or \"not mentioned\" if absent\n- \"years_experience_required\" (string): years of experience required (e.g. \"3-5 years\", \"10+ years\"), or \"not specified\" if not stated\n\nInput rows:\n{rows}",
+  "schema": {
+    "seniority":                  { "type": "string", "description": "intern, junior, mid, senior, lead, manager, director, vp, or c-suite" },
+    "employment_type":            { "type": "string", "description": "full_time, part_time, contract, or freelance" },
+    "work_mode":                  { "type": "string", "description": "remote, hybrid, onsite, or unknown" },
+    "required_skills":            { "type": "string", "description": "comma-separated must-have technical skills" },
+    "nice_to_have_skills":        { "type": "string", "description": "comma-separated preferred skills, or empty string" },
+    "salary_mentioned":           { "type": "bool",   "description": "true if any compensation figure is explicitly stated" },
+    "estimated_salary_range":     { "type": "string", "description": "salary range e.g. '$80k-$120k', or 'not mentioned'" },
+    "years_experience_required":  { "type": "string", "description": "years of experience required e.g. '3-5 years', or 'not specified'" }
+  },
+  "settings": {
+    "batch_size": 100,
+    "max_concurrent": 10,
+    "max_per_minute": 10,
+    "recommended_model": "Claude (Haiku)"
+  }
+}

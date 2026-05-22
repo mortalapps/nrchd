@@ -1,0 +1,70 @@
+[project]
+name = "nrchd"
+version = "0.1.0"
+description = "Local-first LLM enrichment pipeline for CSV files"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["llm", "csv", "enrichment", "streamlit", "ai"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "streamlit>=1.35.0",
+    "anthropic>=0.28.0",
+    "openai>=1.30.0",
+    "groq>=0.9.0",
+    "sentence-transformers>=3.0.0",
+    "chromadb>=0.5.0",
+    "pandas>=2.0.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.4.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.27.0",
+    "aiofiles>=23.0.0",
+    "pypdf>=4.0.0",
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.0",
+    "google-genai>=1.0.0",
+]
+
+[project.scripts]
+nrchd = "nrchd._cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[tool.uv]
+index-url = "https://pypi.org/simple"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+
+[tool.hatch.build]
+include = [
+    "engine/**",
+    "tabs/**",
+    "nrchd/**",
+    "README.md",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["engine", "tabs", "nrchd"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

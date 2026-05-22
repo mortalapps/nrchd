@@ -1,0 +1,20 @@
+{
+  "name": "News & Article Classifier",
+  "description": "Classify news articles by topic, sentiment, and extract named entities and key claims.",
+  "system": "You are a precise data enrichment assistant. For each row in the input JSON array, return a JSON array of objects with the exact fields specified. Return only valid JSON — no markdown, no explanation.",
+  "prompt": "Classify and extract structured information from each news article or piece of content. Return a JSON array with one object per row.\n\nRequired fields per object:\n- \"topic\" (string): primary topic area — must be one of: \"politics\", \"business\", \"technology\", \"health\", \"science\", \"sports\", \"entertainment\", \"world\", \"other\"\n- \"sentiment\" (string): overall tone of the article — must be one of: \"positive\", \"negative\", \"neutral\"\n- \"named_entities\" (string): comma-separated list of notable people, organisations, and places mentioned\n- \"key_claim\" (string): the main claim, finding, or event described in the article in one clear sentence\n- \"is_opinion\" (bool): true if this is an opinion piece, editorial, or commentary rather than factual reporting\n- \"credibility_signals\" (string): any credibility indicators or red flags (e.g. \"cites peer-reviewed study\", \"no sources named\", \"sensationalist language\", \"unverified claims\"), or empty string if neutral\n\nInput rows:\n{rows}",
+  "schema": {
+    "topic":               { "type": "string", "description": "politics, business, technology, health, science, sports, entertainment, world, or other" },
+    "sentiment":           { "type": "string", "description": "positive, negative, or neutral" },
+    "named_entities":      { "type": "string", "description": "comma-separated people, organisations, and places mentioned" },
+    "key_claim":           { "type": "string", "description": "main claim or finding in one sentence" },
+    "is_opinion":          { "type": "bool",   "description": "true if opinion/editorial rather than factual reporting" },
+    "credibility_signals": { "type": "string", "description": "credibility indicators or red flags, or empty string if neutral" }
+  },
+  "settings": {
+    "batch_size": 100,
+    "max_concurrent": 10,
+    "max_per_minute": 10,
+    "recommended_model": "Claude (Haiku)"
+  }
+}

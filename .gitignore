@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+outputs/
+knowledge_bases/
+.streamlit/cache/
+*.egg-info/
+dist/
+.DS_Store

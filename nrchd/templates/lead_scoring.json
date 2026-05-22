@@ -1,0 +1,20 @@
+{
+  "name": "Lead Scoring & CRM Enrichment",
+  "description": "Score inbound leads, detect buying intent, and suggest next sales action.",
+  "system": "You are a precise data enrichment assistant. For each row in the input JSON array, return a JSON array of objects with the exact fields specified. Return only valid JSON — no markdown, no explanation.",
+  "prompt": "Score and enrich each inbound lead based on their profile and message. Return a JSON array with one object per row.\n\nUse the context below (if provided) to calibrate scoring against your ideal customer profile and product fit.\n\nContext:\n{context}\n\nRequired fields per object:\n- \"lead_score\" (int): overall lead quality score from 1 (very poor fit) to 100 (ideal customer, ready to buy)\n- \"intent\" (string): detected buying intent — must be one of: \"purchase\", \"evaluation\", \"research\", \"spam\", \"other\"\n- \"seniority\" (string): job seniority level — must be one of: \"c-suite\", \"vp\", \"director\", \"manager\", \"individual_contributor\", \"unknown\"\n- \"urgency\" (string): how urgently they need a solution — must be one of: \"immediate\", \"within_month\", \"exploring\", \"unknown\"\n- \"suggested_action\" (string): recommended next sales action — must be one of: \"call_now\", \"send_demo\", \"nurture\", \"disqualify\"\n- \"summary\" (string): one-sentence summary of the lead and why they scored as they did\n\nInput rows:\n{rows}",
+  "schema": {
+    "lead_score":       { "type": "int",    "description": "lead quality score from 1 (poor fit) to 100 (ideal, ready to buy)" },
+    "intent":           { "type": "string", "description": "purchase, evaluation, research, spam, or other" },
+    "seniority":        { "type": "string", "description": "c-suite, vp, director, manager, individual_contributor, or unknown" },
+    "urgency":          { "type": "string", "description": "immediate, within_month, exploring, or unknown" },
+    "suggested_action": { "type": "string", "description": "call_now, send_demo, nurture, or disqualify" },
+    "summary":          { "type": "string", "description": "one-sentence summary of the lead and their score rationale" }
+  },
+  "settings": {
+    "batch_size": 100,
+    "max_concurrent": 10,
+    "max_per_minute": 10,
+    "recommended_model": "Claude (Haiku)"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Sentiment & Feedback Analysis",
+  "description": "Classify sentiment, extract themes, and draft responses for customer feedback or reviews.",
+  "system": "You are a precise data enrichment assistant. For each row in the input JSON array, return a JSON array of objects with the exact fields specified. Return only valid JSON — no markdown, no explanation.",
+  "prompt": "Analyse the sentiment and themes of each customer feedback or review entry and return a JSON array with one object per row.\n\nRequired fields per object:\n- \"sentiment\" (string): overall sentiment — must be one of: \"positive\", \"negative\", \"neutral\"\n- \"sentiment_score\" (float): score from -1.0 (very negative) to 1.0 (very positive)\n- \"main_theme\" (string): the primary topic or concern in one short phrase\n- \"secondary_themes\" (string): comma-separated list of secondary themes, or empty string if none\n- \"suggested_response\" (string): a brief, empathetic customer-facing reply (2-3 sentences)\n- \"escalation_needed\" (bool): true if the text indicates urgency, serious complaint, or requires immediate attention\n\nInput rows:\n{rows}",
+  "schema": {
+    "sentiment":          { "type": "string", "description": "positive, negative, or neutral" },
+    "sentiment_score":    { "type": "float",  "description": "score from -1.0 (very negative) to 1.0 (very positive)" },
+    "main_theme":         { "type": "string", "description": "primary topic or concern in one short phrase" },
+    "secondary_themes":   { "type": "string", "description": "comma-separated secondary themes, or empty string" },
+    "suggested_response": { "type": "string", "description": "brief empathetic customer-facing reply" },
+    "escalation_needed":  { "type": "bool",   "description": "true if urgent or serious complaint requiring immediate attention" }
+  },
+  "settings": {
+    "batch_size": 100,
+    "max_concurrent": 10,
+    "max_per_minute": 10,
+    "recommended_model": "Claude (Haiku)"
+  }
+}

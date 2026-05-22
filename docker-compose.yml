@@ -1,0 +1,11 @@
+services:
+  nrchd:
+    build: .
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./knowledge_bases:/app/knowledge_bases
+      - ./outputs:/app/outputs
+    restart: unless-stopped

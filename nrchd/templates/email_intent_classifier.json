@@ -1,0 +1,20 @@
+{
+  "name": "Email Intent Classifier",
+  "description": "Detect intent, urgency, and suggest next action for inbound business emails.",
+  "system": "You are a precise data enrichment assistant. For each row in the input JSON array, return a JSON array of objects with the exact fields specified. Return only valid JSON — no markdown, no explanation.",
+  "prompt": "Classify each inbound business email by intent, urgency, and sentiment, and recommend the appropriate next action. Return a JSON array with one object per row.\n\nRequired fields per object:\n- \"intent\" (string): primary purpose of the email — must be one of: \"inquiry\", \"complaint\", \"sales_pitch\", \"partnership\", \"job_application\", \"spam\", \"other\"\n- \"urgency\" (string): how urgently the email requires a response — must be one of: \"immediate\", \"today\", \"this_week\", \"low\"\n- \"sentiment\" (string): sender's emotional tone — must be one of: \"positive\", \"neutral\", \"frustrated\", \"angry\"\n- \"requires_reply\" (bool): true if this email warrants a direct response from the team\n- \"suggested_action\" (string): recommended next action — must be one of: \"reply_now\", \"forward_to_sales\", \"forward_to_hr\", \"archive\", \"mark_spam\"\n- \"one_line_summary\" (string): one-sentence summary of what the sender wants or is communicating\n\nInput rows:\n{rows}",
+  "schema": {
+    "intent":           { "type": "string", "description": "inquiry, complaint, sales_pitch, partnership, job_application, spam, or other" },
+    "urgency":          { "type": "string", "description": "immediate, today, this_week, or low" },
+    "sentiment":        { "type": "string", "description": "positive, neutral, frustrated, or angry" },
+    "requires_reply":   { "type": "bool",   "description": "true if the email warrants a direct response" },
+    "suggested_action": { "type": "string", "description": "reply_now, forward_to_sales, forward_to_hr, archive, or mark_spam" },
+    "one_line_summary": { "type": "string", "description": "one-sentence summary of what the sender wants or is communicating" }
+  },
+  "settings": {
+    "batch_size": 100,
+    "max_concurrent": 10,
+    "max_per_minute": 10,
+    "recommended_model": "Claude (Haiku)"
+  }
+}

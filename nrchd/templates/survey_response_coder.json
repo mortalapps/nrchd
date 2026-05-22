@@ -1,0 +1,21 @@
+{
+  "name": "Survey Response Coder",
+  "description": "Code open-ended survey responses into themes, sentiment, and actionability.",
+  "system": "You are a precise data enrichment assistant. For each row in the input JSON array, return a JSON array of objects with the exact fields specified. Return only valid JSON — no markdown, no explanation.",
+  "prompt": "Analyse each open-ended survey response and code it into structured themes, sentiment, and actionability signals. Return a JSON array with one object per row.\n\nRequired fields per object:\n- \"primary_theme\" (string): the main topic or subject of the response (e.g. \"onboarding experience\", \"pricing\", \"feature request\", \"customer support\")\n- \"secondary_theme\" (string): a secondary topic mentioned, or empty string if the response is focused on a single theme\n- \"sentiment\" (string): overall emotional tone — must be one of: \"positive\", \"negative\", \"neutral\", \"mixed\"\n- \"is_actionable\" (bool): true if the response contains a specific suggestion, request, or complaint that the team can act on\n- \"action_item\" (string): a clear, concise action item extracted from the response, or empty string if not actionable\n- \"emotion\" (string): dominant emotion expressed — must be one of: \"satisfied\", \"frustrated\", \"confused\", \"excited\", \"indifferent\", \"other\"\n- \"verbatim_quote\" (string): the most representative short phrase or sentence from the response that captures its essence (direct quote, keep it brief)\n\nInput rows:\n{rows}",
+  "schema": {
+    "primary_theme":   { "type": "string", "description": "main topic or subject of the response" },
+    "secondary_theme": { "type": "string", "description": "secondary topic mentioned, or empty string" },
+    "sentiment":       { "type": "string", "description": "positive, negative, neutral, or mixed" },
+    "is_actionable":   { "type": "bool",   "description": "true if response contains a specific actionable suggestion or request" },
+    "action_item":     { "type": "string", "description": "clear action item extracted from response, or empty string" },
+    "emotion":         { "type": "string", "description": "satisfied, frustrated, confused, excited, indifferent, or other" },
+    "verbatim_quote":  { "type": "string", "description": "most representative short quote from the response" }
+  },
+  "settings": {
+    "batch_size": 100,
+    "max_concurrent": 10,
+    "max_per_minute": 10,
+    "recommended_model": "Claude (Haiku)"
+  }
+}

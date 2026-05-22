@@ -1,0 +1,20 @@
+{
+  "name": "Product Catalog Tagger",
+  "description": "Categorise products, extract key attributes, and generate SEO-friendly descriptions.",
+  "system": "You are a precise data enrichment assistant. For each row in the input JSON array, return a JSON array of objects with the exact fields specified. Return only valid JSON — no markdown, no explanation.",
+  "prompt": "Analyse each product and extract structured attributes and SEO content. Return a JSON array with one object per row.\n\nRequired fields per object:\n- \"category\" (string): top-level product category (e.g. \"Electronics\", \"Sports & Outdoors\", \"Home & Kitchen\", \"Food & Beverage\", \"Office Furniture\", \"Toys & Games\")\n- \"subcategory\" (string): more specific subcategory (e.g. \"Wearables\", \"Monitors\", \"Running Shoes\", \"Keyboards\")\n- \"key_features\" (string): comma-separated list of 3-5 most important product features worth highlighting\n- \"target_audience\" (string): brief description of who this product is primarily for (e.g. \"runners and fitness enthusiasts\", \"remote workers\", \"children aged 4-8\")\n- \"seo_description\" (string): 1-2 sentence SEO-friendly product description that is engaging and includes key attributes\n- \"is_description_complete\" (bool): true if the raw_description contains sufficient detail to properly categorise and describe the product; false if key information is missing\n\nInput rows:\n{rows}",
+  "schema": {
+    "category":               { "type": "string", "description": "top-level product category" },
+    "subcategory":            { "type": "string", "description": "more specific product subcategory" },
+    "key_features":           { "type": "string", "description": "comma-separated 3-5 most important product features" },
+    "target_audience":        { "type": "string", "description": "brief description of the primary target audience" },
+    "seo_description":        { "type": "string", "description": "1-2 sentence SEO-friendly product description" },
+    "is_description_complete":{ "type": "bool",   "description": "true if raw_description has enough info to fully describe the product" }
+  },
+  "settings": {
+    "batch_size": 100,
+    "max_concurrent": 10,
+    "max_per_minute": 10,
+    "recommended_model": "Claude (Haiku)"
+  }
+}

@@ -1,0 +1,535 @@
+# Generated from pyproject.toml — use 'make setup' (uv) or 'pip install -r requirements.txt'
+aiofiles==25.1.0
+    # via nrchd
+aiohappyeyeballs==2.6.2
+    # via aiohttp
+aiohttp==3.13.5
+    # via kubernetes
+aiosignal==1.4.0
+    # via aiohttp
+altair==6.1.0
+    # via streamlit
+annotated-doc==0.0.4
+    # via typer
+annotated-types==0.7.0
+    # via pydantic
+anthropic==0.104.0
+    # via nrchd
+anyio==4.13.0
+    # via
+    #   anthropic
+    #   groq
+    #   httpx
+    #   openai
+    #   starlette
+    #   streamlit
+    #   watchfiles
+async-timeout==5.0.1 ; python_full_version < '3.11'
+    # via aiohttp
+attrs==26.1.0
+    # via
+    #   aiohttp
+    #   jsonschema
+    #   referencing
+backports-asyncio-runner==1.2.0 ; python_full_version < '3.11'
+    # via pytest-asyncio
+bcrypt==5.0.0
+    # via chromadb
+blinker==1.9.0
+    # via streamlit
+build==1.5.0
+    # via chromadb
+cachetools==7.1.4
+    # via streamlit
+certifi==2026.5.20
+    # via
+    #   httpcore
+    #   httpx
+    #   kubernetes
+    #   requests
+charset-normalizer==3.4.7
+    # via requests
+chromadb==1.5.9
+    # via nrchd
+click==8.4.1
+    # via
+    #   streamlit
+    #   typer
+    #   uvicorn
+colorama==0.4.6 ; os_name == 'nt' or sys_platform == 'win32'
+    # via
+    #   build
+    #   click
+    #   pytest
+    #   tqdm
+    #   uvicorn
+cuda-bindings==13.2.0 ; sys_platform == 'linux'
+    # via torch
+cuda-pathfinder==1.5.4 ; sys_platform == 'linux'
+    # via cuda-bindings
+cuda-toolkit==13.0.2 ; sys_platform == 'linux'
+    # via torch
+distro==1.9.0
+    # via
+    #   anthropic
+    #   groq
+    #   openai
+docstring-parser==0.18.0
+    # via anthropic
+durationpy==0.10
+    # via kubernetes
+et-xmlfile==2.0.0
+    # via openpyxl
+exceptiongroup==1.3.1 ; python_full_version < '3.11'
+    # via
+    #   anyio
+    #   pytest
+filelock==3.29.0
+    # via
+    #   huggingface-hub
+    #   torch
+flatbuffers==25.12.19
+    # via onnxruntime
+frozenlist==1.8.0
+    # via
+    #   aiohttp
+    #   aiosignal
+fsspec==2026.4.0
+    # via
+    #   huggingface-hub
+    #   torch
+gitdb==4.0.12
+    # via gitpython
+gitpython==3.1.50
+    # via streamlit
+googleapis-common-protos==1.75.0
+    # via opentelemetry-exporter-otlp-proto-grpc
+groq==1.2.0
+    # via nrchd
+grpcio==1.80.0
+    # via
+    #   chromadb
+    #   opentelemetry-exporter-otlp-proto-grpc
+h11==0.16.0
+    # via
+    #   httpcore
+    #   uvicorn
+hf-xet==1.5.0 ; platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+    # via huggingface-hub
+httpcore==1.0.9
+    # via httpx
+httptools==0.7.1
+    # via
+    #   streamlit
+    #   uvicorn
+httpx==0.28.1
+    # via
+    #   anthropic
+    #   chromadb
+    #   groq
+    #   huggingface-hub
+    #   nrchd
+    #   openai
+huggingface-hub==1.16.1
+    # via
+    #   sentence-transformers
+    #   tokenizers
+    #   transformers
+idna==3.16
+    # via
+    #   anyio
+    #   httpx
+    #   requests
+    #   yarl
+importlib-metadata==9.0.0 ; python_full_version < '3.10.2'
+    # via build
+importlib-resources==7.1.0
+    # via chromadb
+iniconfig==2.3.0
+    # via pytest
+itsdangerous==2.2.0
+    # via streamlit
+jinja2==3.1.6
+    # via
+    #   altair
+    #   pydeck
+    #   torch
+jiter==0.15.0
+    # via
+    #   anthropic
+    #   openai
+joblib==1.5.3
+    # via scikit-learn
+jsonschema==4.26.0
+    # via
+    #   altair
+    #   chromadb
+jsonschema-specifications==2025.9.1
+    # via jsonschema
+kubernetes==36.0.0
+    # via chromadb
+lxml==6.1.1
+    # via python-docx
+markdown-it-py==4.2.0
+    # via rich
+markupsafe==3.0.3
+    # via jinja2
+mdurl==0.1.2
+    # via markdown-it-py
+mmh3==5.2.1
+    # via chromadb
+mpmath==1.3.0
+    # via sympy
+multidict==6.7.1
+    # via
+    #   aiohttp
+    #   yarl
+narwhals==2.21.2
+    # via altair
+networkx==3.4.2 ; python_full_version < '3.11'
+    # via torch
+networkx==3.6.1 ; python_full_version >= '3.11'
+    # via torch
+numpy==2.2.6 ; python_full_version < '3.11'
+    # via
+    #   chromadb
+    #   nrchd
+    #   onnxruntime
+    #   pandas
+    #   pydeck
+    #   scikit-learn
+    #   scipy
+    #   sentence-transformers
+    #   streamlit
+    #   transformers
+numpy==2.4.6 ; python_full_version >= '3.11'
+    # via
+    #   chromadb
+    #   nrchd
+    #   onnxruntime
+    #   pandas
+    #   pydeck
+    #   scikit-learn
+    #   scipy
+    #   sentence-transformers
+    #   streamlit
+    #   transformers
+nvidia-cublas==13.1.1.3 ; sys_platform == 'linux'
+    # via
+    #   nvidia-cudnn-cu13
+    #   nvidia-cusolver
+    #   torch
+nvidia-cuda-cupti==13.0.85 ; sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-cuda-nvrtc==13.0.88 ; sys_platform == 'linux'
+    # via
+    #   cuda-toolkit
+    #   nvidia-cublas
+nvidia-cuda-runtime==13.0.96 ; sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-cudnn-cu13==9.20.0.48 ; sys_platform == 'linux'
+    # via torch
+nvidia-cufft==12.0.0.61 ; sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-cufile==1.15.1.6 ; sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-curand==10.4.0.35 ; sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-cusolver==12.0.4.66 ; sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-cusparse==12.6.3.3 ; sys_platform == 'linux'
+    # via
+    #   cuda-toolkit
+    #   nvidia-cusolver
+nvidia-cusparselt-cu13==0.8.1 ; sys_platform == 'linux'
+    # via torch
+nvidia-nccl-cu13==2.29.7 ; sys_platform == 'linux'
+    # via torch
+nvidia-nvjitlink==13.0.88 ; sys_platform == 'linux'
+    # via
+    #   cuda-toolkit
+    #   nvidia-cufft
+    #   nvidia-cusolver
+    #   nvidia-cusparse
+nvidia-nvshmem-cu13==3.4.5 ; sys_platform == 'linux'
+    # via torch
+nvidia-nvtx==13.0.85 ; sys_platform == 'linux'
+    # via cuda-toolkit
+oauthlib==3.3.1
+    # via requests-oauthlib
+onnxruntime==1.24.3 ; python_full_version < '3.11'
+    # via chromadb
+onnxruntime==1.26.0 ; python_full_version >= '3.11'
+    # via chromadb
+openai==2.38.0
+    # via nrchd
+openpyxl==3.1.5
+    # via nrchd
+opentelemetry-api==1.42.1
+    # via
+    #   chromadb
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+opentelemetry-exporter-otlp-proto-common==1.42.1
+    # via opentelemetry-exporter-otlp-proto-grpc
+opentelemetry-exporter-otlp-proto-grpc==1.42.1
+    # via chromadb
+opentelemetry-proto==1.42.1
+    # via
+    #   opentelemetry-exporter-otlp-proto-common
+    #   opentelemetry-exporter-otlp-proto-grpc
+opentelemetry-sdk==1.42.1
+    # via
+    #   chromadb
+    #   opentelemetry-exporter-otlp-proto-grpc
+opentelemetry-semantic-conventions==0.63b1
+    # via opentelemetry-sdk
+orjson==3.11.9
+    # via chromadb
+overrides==7.7.0
+    # via chromadb
+packaging==26.2
+    # via
+    #   altair
+    #   build
+    #   huggingface-hub
+    #   onnxruntime
+    #   pytest
+    #   streamlit
+    #   transformers
+pandas==2.3.3 ; python_full_version < '3.11'
+    # via
+    #   nrchd
+    #   streamlit
+pandas==3.0.3 ; python_full_version >= '3.11'
+    # via
+    #   nrchd
+    #   streamlit
+pillow==12.2.0
+    # via streamlit
+pluggy==1.6.0
+    # via pytest
+propcache==0.5.2
+    # via
+    #   aiohttp
+    #   yarl
+protobuf==6.33.6
+    # via
+    #   googleapis-common-protos
+    #   onnxruntime
+    #   opentelemetry-proto
+    #   streamlit
+pyarrow==24.0.0
+    # via streamlit
+pybase64==1.4.3
+    # via chromadb
+pydantic==2.13.4
+    # via
+    #   anthropic
+    #   chromadb
+    #   groq
+    #   openai
+    #   pydantic-settings
+pydantic-core==2.46.4
+    # via pydantic
+pydantic-settings==2.14.1
+    # via chromadb
+pydeck==0.9.2
+    # via streamlit
+pygments==2.20.0
+    # via
+    #   pytest
+    #   rich
+pypdf==6.12.0
+    # via nrchd
+pypika==0.51.1
+    # via chromadb
+pyproject-hooks==1.2.0
+    # via build
+pytest==9.0.3
+    # via
+    #   nrchd
+    #   pytest-asyncio
+pytest-asyncio==1.3.0
+    # via nrchd
+python-dateutil==2.9.0.post0
+    # via
+    #   kubernetes
+    #   pandas
+python-docx==1.2.0
+    # via nrchd
+python-dotenv==1.2.2
+    # via
+    #   nrchd
+    #   pydantic-settings
+    #   uvicorn
+python-multipart==0.0.29
+    # via streamlit
+pytz==2026.2 ; python_full_version < '3.11'
+    # via pandas
+pyyaml==6.0.3
+    # via
+    #   chromadb
+    #   huggingface-hub
+    #   kubernetes
+    #   transformers
+    #   uvicorn
+referencing==0.37.0
+    # via
+    #   jsonschema
+    #   jsonschema-specifications
+regex==2026.5.9
+    # via transformers
+requests==2.34.2
+    # via
+    #   kubernetes
+    #   requests-oauthlib
+    #   streamlit
+requests-oauthlib==2.0.0
+    # via kubernetes
+rich==15.0.0
+    # via
+    #   chromadb
+    #   typer
+rpds-py==0.30.0
+    # via
+    #   jsonschema
+    #   referencing
+safetensors==0.7.0
+    # via transformers
+scikit-learn==1.7.2 ; python_full_version < '3.11'
+    # via
+    #   nrchd
+    #   sentence-transformers
+scikit-learn==1.8.0 ; python_full_version >= '3.11'
+    # via
+    #   nrchd
+    #   sentence-transformers
+scipy==1.15.3 ; python_full_version < '3.11'
+    # via
+    #   scikit-learn
+    #   sentence-transformers
+scipy==1.17.1 ; python_full_version >= '3.11'
+    # via
+    #   scikit-learn
+    #   sentence-transformers
+sentence-transformers==5.5.1
+    # via nrchd
+setuptools==81.0.0
+    # via torch
+shellingham==1.5.4
+    # via typer
+six==1.17.0
+    # via
+    #   kubernetes
+    #   python-dateutil
+smmap==5.0.3
+    # via gitdb
+sniffio==1.3.1
+    # via
+    #   anthropic
+    #   groq
+    #   openai
+starlette==1.0.1
+    # via streamlit
+streamlit==1.57.0
+    # via nrchd
+sympy==1.14.0
+    # via
+    #   onnxruntime
+    #   torch
+tenacity==9.1.4
+    # via
+    #   chromadb
+    #   streamlit
+threadpoolctl==3.6.0
+    # via scikit-learn
+tokenizers==0.22.2
+    # via
+    #   chromadb
+    #   transformers
+toml==0.10.2
+    # via streamlit
+tomli==2.4.1 ; python_full_version < '3.11'
+    # via
+    #   build
+    #   pytest
+torch==2.12.0
+    # via sentence-transformers
+tqdm==4.67.3
+    # via
+    #   chromadb
+    #   huggingface-hub
+    #   openai
+    #   sentence-transformers
+    #   transformers
+transformers==5.9.0
+    # via sentence-transformers
+triton==3.7.0 ; sys_platform == 'linux'
+    # via torch
+typer==0.25.1
+    # via
+    #   chromadb
+    #   huggingface-hub
+    #   transformers
+typing-extensions==4.15.0
+    # via
+    #   aiosignal
+    #   altair
+    #   anthropic
+    #   anyio
+    #   chromadb
+    #   exceptiongroup
+    #   groq
+    #   grpcio
+    #   huggingface-hub
+    #   multidict
+    #   openai
+    #   opentelemetry-api
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+    #   pydantic
+    #   pydantic-core
+    #   pypdf
+    #   pypika
+    #   pytest-asyncio
+    #   python-docx
+    #   referencing
+    #   sentence-transformers
+    #   starlette
+    #   streamlit
+    #   torch
+    #   typing-inspection
+    #   uvicorn
+typing-inspection==0.4.2
+    # via
+    #   pydantic
+    #   pydantic-settings
+tzdata==2026.2 ; python_full_version < '3.11' or sys_platform == 'emscripten' or sys_platform == 'win32'
+    # via pandas
+urllib3==2.7.0
+    # via
+    #   kubernetes
+    #   requests
+uvicorn==0.47.0
+    # via
+    #   chromadb
+    #   streamlit
+uvloop==0.22.1 ; platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32'
+    # via uvicorn
+watchdog==6.0.0 ; sys_platform != 'darwin'
+    # via streamlit
+watchfiles==1.2.0
+    # via uvicorn
+websocket-client==1.9.0
+    # via kubernetes
+websockets==16.0
+    # via
+    #   streamlit
+    #   uvicorn
+yarl==1.24.2
+    # via aiohttp
+zipp==4.1.0 ; python_full_version < '3.10.2'
+    # via importlib-metadata

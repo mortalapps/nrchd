@@ -1,0 +1,9 @@
+question_id,subject,question_text,option_a,option_b,option_c,option_d,correct_answer
+Q001,Machine Learning,"What is the primary purpose of a validation set in machine learning?","To train the model","To tune hyperparameters","To evaluate final model performance","To preprocess data",B
+Q002,Python,"What does the 'self' parameter represent in a Python class method?","The class itself","The instance of the class","The parent class","A static reference",B
+Q003,Statistics,"Which of the following is not a measure of central tendency?","Mean","Median","Standard deviation","Mode",C
+Q004,Machine Learning,"Neural networks are always better than traditional ML algorithms?","True","False","Depends on data size only","Depends on number of features only",B
+Q005,Database,"What does SQL stand for?","Structured Query Language","Simple Query Language","Standard Query Logic","Sequential Query Language",A
+Q006,Machine Learning,"What is overfitting?","Model performs well on training and test data","Model performs well on training but poorly on new data","Model performs poorly on all data","Model takes too long to train",B
+Q007,Python,"Which?","Option A","Option B","Option C","Option D",A
+Q008,Statistics,"A p-value of 0.03 means","3% chance the null hypothesis is true","3% chance of observing results this extreme if null hypothesis is true","97% confidence the result is significant","The effect size is 0.03",B
